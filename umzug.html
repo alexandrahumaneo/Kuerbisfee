@@ -19,11 +19,13 @@ button{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-si
 (function(){
   var OK=/^(kuerbisfee|pias-|winterwunder)/;
   var PROGRESS=['pias-lichterzauber-v2','kuerbisfee_state_v3'];
-  function weiter(){ try{localStorage.setItem('kuerbisfee_season','winter')}catch(e){} location.replace('winterwunder.html'); }
+  function weiter(){ try{localStorage.setItem('kuerbisfee_season','winter');localStorage.setItem('kuerbisfee_umzug_fertig','1')}catch(e){} location.replace('winterwunder.html'); }
+  /* Umzug wurde auf diesem Gerät schon einmal erledigt: nicht noch einmal fragen */
+  var fertig=false; try{ fertig=localStorage.getItem('kuerbisfee_umzug_fertig')==='1'; }catch(e){}
   var data=null;
   try{ var m=location.hash.match(/[#&]d=([^&]*)/); if(m) data=JSON.parse(decodeURIComponent(m[1])); }catch(e){ data=null; }
   try{ history.replaceState(null,'',location.pathname); }catch(e){}
-  if(!data||typeof data!=='object'){ weiter(); return; }
+  if(fertig||!data||typeof data!=='object'){ weiter(); return; }
   var keys=Object.keys(data).filter(function(k){return OK.test(k)&&typeof data[k]==='string'});
   function schreiben(){ keys.forEach(function(k){ try{localStorage.setItem(k,data[k])}catch(e){} }); weiter(); }
   var schonDa=false;
