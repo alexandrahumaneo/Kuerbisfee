@@ -479,6 +479,12 @@ body.fpfull #bottomNav,body.fpfull .topbar{display:none!important}
 .fbdcols{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.fbdcols button{aspect-ratio:1;border-radius:50%;border:2px solid rgba(0,0,0,.15)}.fbdcols button.on{box-shadow:0 0 0 3px #E2B862}
 .fbdtools{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.fbdtools button{height:38px;min-width:38px;border-radius:12px;border:2px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--ink);font-weight:800;font-family:inherit;font-size:.8rem;padding:0 8px}
 .fbdtools button i{display:block;border-radius:50%;background:var(--ink)}.fbdtools button.on{border-color:#E2B862;background:#fff8e8;color:#3b2a1e}
+.azx video,.azx .aznovid{top:var(--azt,78px)!important;bottom:var(--azb,210px)!important;height:auto!important;object-fit:contain!important}
+.azx .fpshade{display:none}.azx .fpbottom{background:#141c26}
+.azx .aznovid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:22%;background:#F3EEE6}
+.azmeta{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;text-shadow:0 1px 4px rgba(0,0,0,.5)}.azmeta img{width:34px;height:34px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.azcheer2{display:block;font-style:normal;margin-top:6px;color:#B8742F;font-weight:700;font-size:.92em}
+.azx .fpendbox .azpop{width:120px;height:120px;display:block;margin:0 auto 4px}
 </style>
 <style>
 
@@ -3961,6 +3967,31 @@ function azStart(d){const u=ADV_UE[(d-1)%ADV_UE.length],sec=advSec(),half=Math.c
 function azDone(d){const [ty]=ADV_PLAN[d],img=MED["adv"+String(d).padStart(2,"0")];
  const md=document.createElement("div");md.className="modal azdone";md.innerHTML=`<div class="box"><img class="azpop" src="${img}" alt=""><h3>Geschafft${KN()?", "+esc(KN()):""}!</h3><p>Super gemacht! Dein Türchen ist jetzt offen.</p><div class="azgift"><img src="${img}" alt=""><div><b>Dein Geschenk von heute</b><small>${ADV_T[ty]}</small></div></div><button class="cta" id="azopen">Jetzt öffnen</button><button class="ghost" id="azagain">Übung nochmal machen</button></div>`;
  document.body.appendChild(md);$("#azopen").onclick=()=>{md.remove();go('atuer',{ad:d})};$("#azagain").onclick=()=>{md.remove();if($("#azaction"))azStart(d);else{go('azauber',{ad:d});setTimeout(()=>azStart(d),80)}}}
+/* Türchen-Übung im Story-Design (überschreibt die alte Ansicht) */
+function azauber(){const d=V.ad||1,u=ADV_UE[(d-1)%ADV_UE.length],img=MED["adv"+String(d).padStart(2,"0")],v=VIDLIB["a"+(((d-1)%ADV_UE.length)+1)];
+ FP.i=0;FP.paused=false;FP.started=false;FP.sec=0;FP.left=0;setTimeout(()=>{document.body.classList.add('fpfull');azLay();const vv=$("#fpv");if(vv)vv.play().catch(()=>{})},20);
+ return `<div class="screen fpx azx" id="fpx">${v?`<video id="fpv" src="${v}" poster="${img}" muted loop playsinline autoplay preload="auto" onclick="fpTapVid()"></video>`:`<img class="aznovid" src="${img}" alt="">`}<div class="fpshade"></div>
+ <div class="fptop"><div class="fpseg"><i><b></b></i></div><div class="fpmeta"><span class="azmeta"><img src="${img}" alt="">Türchen ${d} · Zauberübung</span><button class="fpclose" onclick="go('advent')" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+ <div class="fpring" id="fpring" style="display:none"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg" id="fparc"/></svg><span id="fpsec"></span></div>
+ <div class="fpov" id="fpov"></div>
+ <button class="fpbig" id="fpbig" onclick="azBig(${d})" aria-label="Start"><svg viewBox="0 0 24 24"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg></button>
+ <div class="fpbottom"><img class="fppia" src="medien/pia-spricht.webp" alt=""><div class="fpbub"><b>${u[0]}</b><span>${u[1]}</span><em class="azcheer2" id="azmsg">Tipp auf Start. Halte durch, dann öffnet sich dein Geschenk.</em></div></div>
+ <div class="fpend" id="fpend"></div></div>`}
+function azFit(){}
+function azLay(){const x=$("#fpx"),bo=x&&x.querySelector('.fpbottom'),tp=x&&x.querySelector('.fptop');if(!x||!bo)return;x.style.setProperty('--azb',Math.ceil(bo.getBoundingClientRect().height)+'px');if(tp)x.style.setProperty('--azt',Math.ceil(tp.getBoundingClientRect().height+8)+'px')}
+addEventListener("resize",()=>{if(V.screen==="azauber")azLay()});
+function azBig(d){if(!FP.started){FP.started=true;$("#fpbig").style.display="none";fpStop();let c=3;fpOv(c,"cd");FP.tm=setInterval(()=>{c--;if(c>0)fpOv(c,"cd");else{fpStop();fpOv("");azRun(d)}},800)}else if(FP.paused)fpPause()}
+function azStart(d){if(!$("#fpx")){go('azauber',{ad:d});setTimeout(()=>azStart(d),80);return}const e=$("#fpend");if(e){e.classList.remove('show');e.innerHTML=""}FP.started=false;FP.paused=false;const v=$("#fpv");if(v)v.play().catch(()=>{});azBig(d)}
+function azRun(d){const u=ADV_UE[(d-1)%ADV_UE.length],sec=advSec(),half=Math.ceil(sec/2);FP.sec=sec;FP.left=sec;FP.paused=false;
+ const ring=$("#fpring"),arc=$("#fparc"),seg=document.querySelector('.fpseg b'),mm=$("#azmsg"),L=2*Math.PI*19;ring.style.display="";arc.style.strokeDasharray=L;
+ const cheer={[Math.round(sec*2/3)]:"Super, weiter so!",[Math.round(sec/3)]:"Gleich geschafft!",5:"Noch 5 Sekunden …"};if(mm)mm.textContent="Los geht's! Mach mit wie im Video.";
+ const upd=()=>{$("#fpsec").textContent=FP.left;arc.style.strokeDashoffset=L*(1-FP.left/sec);if(seg)seg.style.width=Math.round(100*(1-FP.left/sec))+"%"};upd();
+ FP.tm=setInterval(()=>{if(V.screen!=="azauber"||V.ad!==d){fpStop();return}if(FP.paused)return;FP.left--;upd();azLay();
+  if(mm){if(FP.left===half&&u[2])mm.textContent=u[2];else if(cheer[FP.left]&&FP.left!==half)mm.textContent=cheer[FP.left]}
+  if(FP.left<=0){fpStop();S.advOpen[d]=1;save();azDone(d)}},1000)}
+function azDone(d){const [ty]=ADV_PLAN[d],img=MED["adv"+String(d).padStart(2,"0")];$("#fpring").style.display="none";const v=$("#fpv");if(v)v.pause();
+ const e=$("#fpend");if(!e)return;e.innerHTML=`<div class="fpendbox"><img class="azpop" src="${img}" alt=""><h3>Geschafft${KN()?", "+esc(KN()):""}!</h3><p>Super gemacht! Dein Türchen ist jetzt offen.</p><div class="azgift"><img src="${img}" alt=""><div><b>Dein Geschenk von heute</b><small>${ADV_T[ty]}</small></div></div><button class="cta" onclick="go('atuer',{ad:${d}})">Jetzt öffnen</button><button class="cta alt2" onclick="azStart(${d})">Übung nochmal machen</button></div>`;e.classList.add('show');
+ try{[523,659,784,1047].forEach((f,j)=>setTimeout(()=>beep(f,.3),j*140))}catch(x){}}
 /* Türchen öffnet sich wie eine echte Tür */
 function doorAnim(d,then){const img=MED["adv"+String(d).padStart(2,"0")],cl=MED.heute_k;
  const ov=document.createElement("div");ov.className="doorstage";
