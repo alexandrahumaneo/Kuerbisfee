@@ -4,8 +4,8 @@
 <script>/*WW-EARLY*/(function(){try{var top=window.self===window.top;var d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');var HERBST_ZU='2026-12-01',HERBST_WIEDER='2027-09-01';var herbstZu=t>=HERBST_ZU&&t<HERBST_WIEDER;var wunsch=/[?&]herbst/.test(location.search);if(top&&t>='2026-11-01'&&t<HERBST_WIEDER&&(herbstZu||!wunsch)){document.documentElement.style.visibility='hidden';location.replace('winterwunder.html')}}catch(e){}})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kürbisfee Pia – Übungsbegleiter | Humaneo Praxis für Kinderphysiotherapie</title>
-<meta name="description" content="Die Kürbisfee Pia: ein kostenloses 4-Wochen-Bewegungsabenteuer für Kinder mit Physio-Übungen zum Nachmachen, Ankreuzen und Feiern – von Humaneo, Praxis für Kinderphysiotherapie in Bad Homburg.">
+<title>Kürbisfee Pia – Übungsbegleiter</title>
+<meta name="description" content="Die Kürbisfee Pia: ein kostenloses 4-Wochen-Bewegungsabenteuer für Kinder mit Physio-Übungen zum Nachmachen, Ankreuzen und Feiern – von Alexandra Amersbach, Kinderphysiotherapeutin aus Bad Homburg.">
 <meta property="og:title" content="Kürbisfee Pia – Übungsbegleiter">
 <meta property="og:description" content="Ein 4-Wochen-Bewegungsabenteuer für Kinder mit Physio-Übungen zum Nachmachen, Ankreuzen und Feiern.">
 <meta property="og:type" content="website">
@@ -558,12 +558,12 @@
 
     <p class="menu-sec">Hinweise</p>
     <div class="menu-text">
-      <b>Humaneo</b> – Praxis für Kinderphysiotherapie · Alexandra Amersbach<br>
+      <b>Kürbisfee Pia</b> · Alexandra Amersbach<br>
       Daimlerstraße 13, 61352 Bad Homburg (Rhein-Main-Gebiet)<br>
-      www.humaneo-praxis.de · Instagram: @kinderphysiotherapiehund · WhatsApp: 0177 6700746
+      kuerbisfeepia.de · Instagram: @kuerbisfeepiaapp
       <p><b>Wichtig:</b> Die App ersetzt keine individuelle physiotherapeutische Anleitung und keine ärztliche Beratung. Übe in der Dosierung, die dir deine Physiotherapeutin bzw. dein Physiotherapeut empfohlen hat. Kinder üben nur unter Aufsicht eines Erwachsenen, mit genug Platz und rutschfestem Boden. Bei Schmerzen, Schwindel oder Unwohlsein sofort aufhören und bei Beschwerden Ärztin, Arzt oder Therapeut:in fragen. Die Nutzung erfolgt auf eigene Verantwortung.</p>
       <p><b>Über die App:</b><br>Konzept, Texte und fachliche Inhalte: Alexandra Amersbach, staatlich anerkannte Physiotherapeutin mit Spezialisierung auf Pädiatrische Physiotherapie. Die physiotherapeutischen Übungen wurden fachlich zusammengestellt und überprüft.<br>Illustrationen: Die Bildwelt von Kürbisfee Pia wurde nach eigenen kreativen Vorgaben mit Unterstützung KI-basierter Bildgenerierung gestaltet.</p>
-      <p>© 2026 Alexandra Amersbach / Humaneo. Alle Rechte vorbehalten. Dieses Übungsbuch ist kostenlos für Familien gedacht und darf nicht ohne Erlaubnis verändert oder weiterverkauft werden.</p>
+      <p>© 2026 Alexandra Amersbach. Alle Rechte vorbehalten. Dieses Übungsbuch ist kostenlos für Familien gedacht und darf nicht ohne Erlaubnis verändert oder weiterverkauft werden.</p>
     </div>
 
   </div>
@@ -726,7 +726,7 @@
   </div>
 
   <footer>
-    © 2026 Alexandra Amersbach / Humaneo<br>
+    © 2026 Alexandra Amersbach<br>
     <button class="legal-link" onclick="openLegalPopup('impressum')">Impressum</button>
     ·
     <button class="legal-link" onclick="openLegalPopup('datenschutz')">Datenschutz</button>
@@ -1522,7 +1522,7 @@ async function printEigeneBlatt(){
   const bodyHtml = `
     <div style="padding:16px;">
       <h1 style="color:#B85C10; font-size:22px; margin:0 0 2px;">Eigene Übungen der Praxis</h1>
-      <p style="color:#5B7A4D; font-size:12px; margin:0 0 18px;">Platz für individuelle Übungen von Alexandra Amersbach (Humaneo) – zum Ausfüllen und Ankreuzen von Hand.</p>
+      <p style="color:#5B7A4D; font-size:12px; margin:0 0 18px;">Platz für individuelle Übungen von Alexandra Amersbach – zum Ausfüllen und Ankreuzen von Hand.</p>
       <style>
         .block{ border:1.5px solid #E8D9BE; border-radius:10px; padding:14px 16px; margin-bottom:16px; page-break-inside:avoid; color:#3A2E22; }
         .blocktitle{ font-weight:700; font-size:15px; margin-bottom:10px; color:#3E5636; }
@@ -1535,8 +1535,7 @@ async function printEigeneBlatt(){
         .daycell .box{ width:20px; height:20px; border:1.5px solid #E07A1F; border-radius:5px; margin:0 auto; }
 </style>
       ${blocks}
-      <footer style="font-size:10px; color:#8A7B64; text-align:center; margin-top:10px;">Humaneo – Praxis für Kinderphysiotherapie · Alexandra Amersbach · Daimlerstraße 13, 61352 Bad Homburg ·
-      www.humaneo-praxis.de · Instagram: @kinderphysiotherapiehund</footer>
+      <footer style="font-size:10px; color:#8A7B64; text-align:center; margin-top:10px;">Kürbisfee Pia · Alexandra Amersbach · kuerbisfeepia.de · Instagram: @kuerbisfeepiaapp</footer>
     </div>`;
   const html = printableHtml('Eigene Übungen der Praxis', bodyHtml);
   await saveFile('Eigene-Uebungen-Blatt.html', html,
@@ -2514,13 +2513,12 @@ const LEGAL_CONTENT = {
     <h3>Impressum</h3>
     <h4>Angaben gemäß § 5 DDG</h4>
     <p>Alexandra Amersbach<br>
-    c/o Humaneo – Praxis für Physiotherapie und Kinderphysiotherapie<br>
     Daimlerstraße 13<br>
     61352 Bad Homburg v.d.H.</p>
     <h4>Kontakt</h4>
     <p>Telefon: 06172 9177791<br>
     E-Mail: mail@humaneo-praxis.de<br>
-    Web: www.humaneo-praxis.de</p>
+    Web: kuerbisfeepia.de</p>
     <h4>Berufsbezeichnung</h4>
     <p>Staatlich anerkannte Physiotherapeutin mit Spezialisierung auf Pädiatrische Physiotherapie (Berufsbezeichnung verliehen in der Bundesrepublik Deutschland).</p>
     <h4>Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV</h4>
@@ -2532,13 +2530,13 @@ const LEGAL_CONTENT = {
     <p>Diese App enthält Links zu externen Webseiten Dritter, auf deren Inhalte ich keinen Einfluss habe. Für diese fremden Inhalte übernehme ich keine Gewähr. Verantwortlich ist immer der jeweilige Anbieter.</p>
     <h4>Urheberrecht</h4>
     <p>Texte, Bilder, Figuren und Übungen dieser App sind urheberrechtlich bzw. durch weitere Rechte geschützt. Eine Vervielfältigung, Veränderung oder Weitergabe über den privaten Gebrauch hinaus ist nur mit meiner vorherigen Erlaubnis zulässig.</p>
-    <p>Die App ist ein eigenes Angebot von Alexandra Amersbach. Sie wird von der Praxis Humaneo angeboten und verlinkt, ist aber kein Angebot der Praxis.</p>
+    <p>Die App ist ein eigenes Angebot von Alexandra Amersbach. Sie ist kein Angebot der Praxis Humaneo.</p>
     <p>Hinweis: Die App ersetzt keine individuelle physiotherapeutische Anleitung und keine ärztliche Beratung.</p>`,
   datenschutz: `
     <h3>Datenschutzerklärung</h3>
     <p>Stand: Oktober 2026</p>
     <h4>1. Verantwortliche</h4>
-    <p>Alexandra Amersbach, c/o Humaneo, Daimlerstraße 13, 61352 Bad Homburg v.d.H.<br>
+    <p>Alexandra Amersbach, Daimlerstraße 13, 61352 Bad Homburg v.d.H.<br>
     E-Mail: mail@humaneo-praxis.de · Telefon: 06172 9177791</p>
     <h4>2. Kurz gesagt</h4>
     <p>Die App kommt ohne Benutzerkonto, ohne Anmeldung, ohne Cookies und ohne Tracking oder Statistik-Tools aus. Ich erhalte keine Daten über deine Nutzung der App.</p>
@@ -2581,7 +2579,7 @@ function dataUrlToFile(dataUrl, filename){
 }
 
 function shareLink(){ try { return location.origin + location.pathname; } catch(e){ return location.href; } }
-const SHARE_TEXT = 'Die Kürbisfee: ein 4-Wochen-Bewegungsabenteuer für Kinder von Humaneo – Praxis für Kinderphysiotherapie.';
+const SHARE_TEXT = 'Die Kürbisfee: ein 4-Wochen-Bewegungsabenteuer für Kinder von Alexandra Amersbach, Kinderphysiotherapeutin.';
 function shareApp(){
   const link = shareLink();
   const canNative = !!navigator.share;
